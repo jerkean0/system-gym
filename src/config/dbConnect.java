@@ -13,7 +13,6 @@ public class dbConnect {
         try {
             Class.forName("org.sqlite.JDBC");
             con = DriverManager.getConnection(DB_URL);
-            // System.out.println("✅ Database connected successfully!");
         } catch (Exception e) {
             System.out.println("❌ Connection failed: " + e.getMessage());
         }
@@ -59,7 +58,6 @@ public class dbConnect {
     // ===== FETCH RECORDS =====
     public List<Map<String, Object>> fetchRecords(String sqlQuery, Object... values) {
         List<Map<String, Object>> records = new ArrayList<>();
-
         try (Connection conn = this.connectDB();
              PreparedStatement pstmt = conn.prepareStatement(sqlQuery)) {
 
@@ -82,7 +80,6 @@ public class dbConnect {
         } catch (SQLException e) {
             System.out.println("❌ Error fetching records: " + e.getMessage());
         }
-
         return records;
     }
 
@@ -93,9 +90,7 @@ public class dbConnect {
              ResultSet rs = stmt.executeQuery(sql)) {
 
             System.out.println("\n------------------------------------------");
-            for (String h : headers) {
-                System.out.printf("%-20s", h);
-            }
+            for (String h : headers) System.out.printf("%-20s", h);
             System.out.println("\n------------------------------------------");
 
             while (rs.next()) {
@@ -105,8 +100,8 @@ public class dbConnect {
                 }
                 System.out.println();
             }
-
             System.out.println("------------------------------------------");
+
         } catch (SQLException e) {
             System.out.println("❌ Error viewing records: " + e.getMessage());
         }
@@ -118,7 +113,6 @@ public class dbConnect {
             java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
             byte[] hashedBytes = md.digest(password.getBytes(java.nio.charset.StandardCharsets.UTF_8));
 
-            // Convert byte array to hex string
             StringBuilder hexString = new StringBuilder();
             for (byte b : hashedBytes) {
                 String hex = Integer.toHexString(0xff & b);
